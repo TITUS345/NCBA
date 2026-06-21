@@ -19,6 +19,13 @@
         public string CustomerName { get; set; } = string.Empty;
         public string Status { get; set; } = string.Empty;
         public string FtCrNarration { get; set; } = string.Empty;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+        // BUSINESS CENTRAL (BC) OUTBOX AUDIT FIELDS        
+        public BcSyncStatus BcSyncStatus { get; set; } = BcSyncStatus.Pending;
+        public int BcRetryCount { get; set; } = 0;
+        public string BcLastError { get; set; } = string.Empty;
+        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
     }
 

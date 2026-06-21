@@ -12,7 +12,7 @@ using NCBA.API.Security;
 namespace NCBA.API.Controllers
 {
     [ApiController]
-    [Route("api/v1/gateway")]
+    [Route("api/v1/tgateway")]
     public class GatewayController : ControllerBase
     {
         private readonly NotificationDbContext _context;
@@ -23,11 +23,10 @@ namespace NCBA.API.Controllers
             _context = context;
         }
 
-        /// <summary>
+        
         /// Real-time Financial Notification Gateway Endpoint Listener.
         /// Processes XML/SOAP requests natively from NCBA Bank.
-        /// </summary>
-        [HttpPost("listener")]
+        [HttpPost("NCBA-Notification")]
         [Consumes("text/xml", "application/xml")]
         [Produces("text/xml")]
         public async Task<IActionResult> ReceiveBankNotification([FromBody] NcbaSoapEnvelope soapEnvelope)
@@ -173,10 +172,10 @@ namespace NCBA.API.Controllers
 
         /// <summary>
         /// XML SIGNATURE GENERATOR: Key in transaction data using the standard XML structure.
-        /// It concatenates your fields, reuses your cryptographic formulas, and prints a complete, 
-        /// ready-to-use XML block in your terminal with the correct hashVal already inserted.
+        /// It concatenates fields, computes the exact hashVal, logs the complete XML to the terminal (DEV),
+        /// and returns ONLY the raw copy-pasteable hashVal string token in the response window (PROD/IIS).
         /// </summary>
-        [HttpPost("test-listener")]
+        [HttpPost("NCBA-Notification-hashVal-generator")]
         [Consumes("text/xml", "application/xml")]
         [Produces("text/xml")]
         public IActionResult GenerateHashFromXmlFields([FromBody] NcbaSoapEnvelope soapEnvelope)
@@ -219,8 +218,8 @@ namespace NCBA.API.Controllers
             }
             string calculatedBase64Hash = Convert.ToBase64String(System.Text.Encoding.ASCII.GetBytes(hexBuilder.ToString()));
 
-            // 4. Build a perfectly paired production-ready XML string block using the exact values sent
-            string productionReadyXmlPayload = $@"<?xml version=""1.0"" encoding=""UTF-8""?>
+            // 4. Build a spaced, multi-line readable XML block specifically formatted for Terminal Console Logging (DEV)
+            string terminalXmlPayload = $@"<?xml version=""1.0"" encoding=""UTF-8""?>
             <NcbaSoapEnvelope xmlns=""http://xmlsoap.org"">
                 <body>
                     <request>
@@ -241,19 +240,20 @@ namespace NCBA.API.Controllers
                 </body>
             </NcbaSoapEnvelope>";
 
-            // 5. Console log all structural diagnostics straight onto the running VS Code terminal window panel
+            // 5. DEVELOPMENT LOGGING: Console log all structural diagnostics straight onto your active local terminal
             Console.WriteLine("\n=======  LIVE PRESENTATION HASH GENERATION =======");
             Console.WriteLine($" Target TransID Reference : {rawData.TransID}");
             Console.WriteLine($" Concatenation Input Text : {rawConcatenatedString}");
             Console.WriteLine($" Computed HashVal Token   : {calculatedBase64Hash}");
-            Console.WriteLine("\nCOPY THIS COMPLETE XML BLOCK FOR YOUR PRODUCTION TEST LISTENER:\n");
-            Console.WriteLine(productionReadyXmlPayload);
+            Console.WriteLine("\n PRE-PAIRED XML TEMPLATE (FOR LOCAL DOTNET RUN ENVIRONMENT):\n");
+            Console.WriteLine(terminalXmlPayload);
             Console.WriteLine("=====================================================\n");
 
-            // 6. Return a clean confirmation text string inside the XML response envelope
-            string successfulResponseText = $"SUCCESS: Hash computed for ID [{rawData.TransID}]. Copy the compiled XML from your VS Code terminal window.";
-            return Ok(BuildSoapResponse(successfulResponseText));
+            // 6. PRODUCTION LOGGING: Returns strictly the clean computed token for easy copying inside Swagger / Postman
+            return Ok(BuildSoapResponse(calculatedBase64Hash));
         }
+
+
 
 
 

@@ -34,6 +34,20 @@ namespace NCBA.API.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("BcLastError")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("BcRetryCount")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("BcSyncStatus")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<string>("CustomerName")
                         .IsRequired()
                         .HasColumnType("text");
@@ -75,6 +89,9 @@ namespace NCBA.API.Migrations
                     b.Property<string>("TransType")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("User")
                         .IsRequired()
