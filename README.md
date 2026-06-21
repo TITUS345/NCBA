@@ -1,3 +1,4 @@
+
 # NCBA Bank Financial Notification Gateway (.NET 8 & Neon PostgreSQL)
 
 A secure, real-time banking integration gateway built on ASP.NET Core (Web API)
@@ -105,3 +106,7 @@ To demonstrate the gateway to project stakeholders without affecting production 
 4. Show the client the `200 OK` success acknowledgment response.
 5. Open a new browser tab to **`GET /api/v1/gateway/logs`** to show them the freshly appended row stored inside your **Neon PostgreSQL cloud dashboard**,
     proving that sensitive authorization keys (`User` and `Password`) were automatically filtered out to ensure complete standard security compliance.
+
+   ### local server publish
+   dotnet publish -c Release -o D:\NCBA\PublishedSite
+
