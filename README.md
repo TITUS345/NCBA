@@ -108,5 +108,27 @@ To demonstrate the gateway to project stakeholders without affecting production 
     proving that sensitive authorization keys (`User` and `Password`) were automatically filtered out to ensure complete standard security compliance.
 
    ### local server publish
-   dotnet publish -c Release -o D:\NCBA\PublishedSite
+   cd PublishedSite=  dotnet publish -c Release -o D:\NCBA\PublishedSite
 
+## XML BODY TO USE while testing the notification endpoint or the hashval generator endpoint
+<!-- <?xml version="1.0" encoding="UTF-8"?>
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+    <soapenv:Header/>
+    <soapenv:Body>
+        <NCBAPaymentNotificationRequest>
+            <User>Abc123!@#</User>
+            <Password>Abc123!@#</Password>
+            <HashVal>ZjIyMmI2MDdhYjU2ZmZkNTI2MjcwMTg2MTM3ZTI0MmYwOWFhOGE3YWNkN2Y5OWI2Zjk5OGEzZmJkYWFmNzU1NA==</HashVal>
+            <TransType>PAYMENT</TransType>
+            <TransID>TRN-45</TransID>
+            <TransTime>2607241200</TransTime>
+            <TransAmount>1000</TransAmount>
+            <AccountNr>123456789</AccountNr>
+            <Narrative>Test payment</Narrative>
+            <PhoneNr>254700000000</PhoneNr>
+            <CustomerName>John Doe</CustomerName>
+            <Status>SUCCESS</Status>
+            <FtCrNarration>Payment received</FtCrNarration>
+        </NCBAPaymentNotificationRequest>
+    </soapenv:Body>
+</soapenv:Envelope> -->

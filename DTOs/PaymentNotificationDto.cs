@@ -30,7 +30,7 @@
       // Audit fields
       public DateTime ReceivedAt { get; set; } = DateTime.UtcNow;
       public string RawXml { get; set; } = string.Empty;
-      // Store full SOAP body for compliance
+      
    }
 
 }
