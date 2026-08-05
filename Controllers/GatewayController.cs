@@ -188,42 +188,43 @@ namespace NCBA.API.Controllers
         /// ROUTE: GET /api/v1/gateway/logs?status=Pending
         /// ROUTE: GET /api/v1/tgateway/logs
         /// ngrok= https://3e7f-102-208-164-188.ngrok-free.app/api/v1/tgateway/logs
-        [HttpGet("logs")]
-        [Produces("application/json")]
-        public async Task<IActionResult> GetAllLoggedTransactions([FromQuery] string? status)
-        {
-            try
-            {
-                // Create a base query mapping onto  Neon PostgreSQL context
-                var query = _context.PaymentNotifications.AsNoTracking();
+        /// 
+        // [HttpGet("logs")]
+        // [Produces("application/json")]
+        // public async Task<IActionResult> GetAllLoggedTransactions([FromQuery] string? status)
+        // {
+        //     try
+        //     {
+        //         // Create a base query mapping onto  Neon PostgreSQL context
+        //         var query = _context.PaymentNotifications.AsNoTracking();
 
-                // If a status filter is passed (like "Pending" or "Success"), apply it to the database search
-                if (!string.IsNullOrWhiteSpace(status))
-                {
-                    // Safely parse the incoming text string into the strict C# data Enum structure
-                    if (Enum.TryParse<BcSyncStatus>(status, true, out var parsedStatus))
-                    {
-                        query = query.Where(n => n.BcSyncStatus == parsedStatus);
-                    }
-                    else
-                    {
-                        return BadRequest(new { success = false, message = $"Invalid status parameter filter value: '{status}'." });
-                    }
-                }
+        //         // If a status filter is passed (like "Pending" or "Success"), apply it to the database search
+        //         if (!string.IsNullOrWhiteSpace(status))
+        //         {
+        //             // Safely parse the incoming text string into the strict C# data Enum structure
+        //             if (Enum.TryParse<BcSyncStatus>(status, true, out var parsedStatus))
+        //             {
+        //                 query = query.Where(n => n.BcSyncStatus == parsedStatus);
+        //             }
+        //             else
+        //             {
+        //                 return BadRequest(new { success = false, message = $"Invalid status parameter filter value: '{status}'." });
+        //             }
+        //         }
 
-                // Execute the pull, sorting records so the oldest entries clear out first
-                var logs = await query
-                    .OrderBy(n => n.Id)
-                    .ToListAsync();
+        //         // Execute the pull, sorting records so the oldest entries clear out first
+        //         var logs = await query
+        //             .OrderBy(n => n.Id)
+        //             .ToListAsync();
 
-                return Ok(logs);
-            }
-            catch (Exception ex)
-            {
+        //         return Ok(logs);
+        //     }
+        //     catch (Exception ex)
+        //     {
 
-                return StatusCode(500, new { success = false, error = ex.Message });
-            }
-        }
+        //         return StatusCode(500, new { success = false, error = ex.Message });
+        //     }
+        // }
 
 
         /// XML SIGNATURE GENERATOR: Key in transaction data using the standard XML structure.
@@ -317,60 +318,60 @@ namespace NCBA.API.Controllers
         /// Handles automated retry increments, success locks, and 5-attempt failure email alerts.
         /// ROUTE: PUT /api/v1/gateway/logs/{transId}/sync-status
 
-        [HttpPut("logs/{transId}/sync-status")]
-        [Consumes("application/json")]
-        [Produces("application/json")]
-        public async Task<IActionResult> UpdateBusinessCentralSyncStatus(string transId, [FromBody] BcSyncUpdateDto updateDto)
-        {
-            try
-            {
-                var transaction = await _context.PaymentNotifications.FirstOrDefaultAsync(n => n.TransID == transId);
-                if (transaction == null)
-                {
-                    return NotFound(new { success = false, message = "Transaction reference not found." });
-                }
+        // [HttpPut("logs/{transId}/sync-status")]
+        // [Consumes("application/json")]
+        // [Produces("application/json")]
+        // public async Task<IActionResult> UpdateBusinessCentralSyncStatus(string transId, [FromBody] BcSyncUpdateDto updateDto)
+        // {
+        //     try
+        //     {
+        //         var transaction = await _context.PaymentNotifications.FirstOrDefaultAsync(n => n.TransID == transId);
+        //         if (transaction == null)
+        //         {
+        //             return NotFound(new { success = false, message = "Transaction reference not found." });
+        //         }
 
-                if (transaction.BcSyncStatus == BcSyncStatus.Success)
-                {
-                    return BadRequest(new { success = false, message = "Security Lockout: Already synced." });
-                }
+        //         if (transaction.BcSyncStatus == BcSyncStatus.Success)
+        //         {
+        //             return BadRequest(new { success = false, message = "Security Lockout: Already synced." });
+        //         }
 
-                transaction.BcRetryCount = updateDto.CurrentAttempt;
-                transaction.BcLastError = updateDto.LastError;
+        //         transaction.BcRetryCount = updateDto.CurrentAttempt;
+        //         transaction.BcLastError = updateDto.LastError;
 
-                if (updateDto.Status == BcSyncStatus.Success)
-                {
-                    transaction.BcSyncStatus = BcSyncStatus.Success;
-                    transaction.BcLastError = "Voucher successfully cleared and posted to General Ledger.";
-                }
-                else if (updateDto.Status == BcSyncStatus.Processing)
-                {
-                    transaction.BcSyncStatus = BcSyncStatus.Processing;
-                }
-                else if (updateDto.Status == BcSyncStatus.Failed)
-                {
-                    if (transaction.BcRetryCount >= 5)
-                    {
-                        transaction.BcSyncStatus = BcSyncStatus.Failed;
-                        Console.WriteLine($"\n= CRITICAL EMAIL ALERT =======================\nExternal App Given Up on Ref ID: {transaction.TransID}\n=================================\n");
-                    }
-                    else
-                    {
-                        transaction.BcSyncStatus = BcSyncStatus.Pending;
-                    }
-                }
+        //         if (updateDto.Status == BcSyncStatus.Success)
+        //         {
+        //             transaction.BcSyncStatus = BcSyncStatus.Success;
+        //             transaction.BcLastError = "Voucher successfully cleared and posted to General Ledger.";
+        //         }
+        //         else if (updateDto.Status == BcSyncStatus.Processing)
+        //         {
+        //             transaction.BcSyncStatus = BcSyncStatus.Processing;
+        //         }
+        //         else if (updateDto.Status == BcSyncStatus.Failed)
+        //         {
+        //             if (transaction.BcRetryCount >= 5)
+        //             {
+        //                 transaction.BcSyncStatus = BcSyncStatus.Failed;
+        //                 Console.WriteLine($"\n= CRITICAL EMAIL ALERT =======================\nExternal App Given Up on Ref ID: {transaction.TransID}\n=================================\n");
+        //             }
+        //             else
+        //             {
+        //                 transaction.BcSyncStatus = BcSyncStatus.Pending;
+        //             }
+        //         }
 
-                transaction.UpdatedAt = DateTime.UtcNow;
-                _context.PaymentNotifications.Update(transaction);
-                await _context.SaveChangesAsync();
+        //         transaction.UpdatedAt = DateTime.UtcNow;
+        //         _context.PaymentNotifications.Update(transaction);
+        //         await _context.SaveChangesAsync();
 
-                return Ok(new { success = true, recordedRetryCount = transaction.BcRetryCount });
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, new { success = false, error = ex.Message });
-            }
-        }
+        //         return Ok(new { success = true, recordedRetryCount = transaction.BcRetryCount });
+        //     }
+        //     catch (Exception ex)
+        //     {
+        //         return StatusCode(500, new { success = false, error = ex.Message });
+        //     }
+        // }
 
 
 

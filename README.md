@@ -116,8 +116,8 @@ To demonstrate the gateway to project stakeholders without affecting production 
     <soapenv:Header/>
     <soapenv:Body>
         <NCBAPaymentNotificationRequest>
-            <User>Abc123!@#</User>
-            <Password>Abc123!@#</Password>
+            <User>NCBAGateway#</User>
+            <Password>NCBAPassword#</Password>
             <HashVal>ZjIyMmI2MDdhYjU2ZmZkNTI2MjcwMTg2MTM3ZTI0MmYwOWFhOGE3YWNkN2Y5OWI2Zjk5OGEzZmJkYWFmNzU1NA==</HashVal>
             <TransType>PAYMENT</TransType>
             <TransID>TRN-45</TransID>
@@ -132,3 +132,4 @@ To demonstrate the gateway to project stakeholders without affecting production 
         </NCBAPaymentNotificationRequest>
     </soapenv:Body>
 </soapenv:Envelope> -->
+

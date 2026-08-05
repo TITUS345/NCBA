@@ -22,7 +22,10 @@
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         // BUSINESS CENTRAL (BC) OUTBOX AUDIT FIELDS        
-        public BcSyncStatus BcSyncStatus { get; set; } = BcSyncStatus.Pending;
+        // public BcSyncStatus BcSyncStatus { get; set; } = BcSyncStatus.Pending;
+        public Guid PostingRequestId { get; set; } = Guid.NewGuid();
+        public string? ErpRef { get; set; }
+        public DateTime? ErpDate { get; set; }
         public int BcRetryCount { get; set; } = 0;
         public string BcLastError { get; set; } = string.Empty;
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;

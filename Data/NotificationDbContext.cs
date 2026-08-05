@@ -22,9 +22,9 @@ namespace NCBA.API.Data
                 .IsUnique();
 
             // 2. : Converts BcSyncStatus enum to raw text strings inside PostgreSQL
-            modelBuilder.Entity<PaymentNotificationModel>()
-                .Property(n => n.BcSyncStatus)
-                .HasConversion<string>(); // Automatically maps "Pending", "Success", etc. to text columns
+            // modelBuilder.Entity<PaymentNotificationModel>()
+            //     .Property(n => n.BcSyncStatus)
+            //     .HasConversion<string>(); // Automatically maps "Pending", "Success", etc. to text columns
         }
     }
 }

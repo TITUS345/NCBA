@@ -15,6 +15,9 @@ string connectionString = Environment.GetEnvironmentVariable("CONNECTION_STRING"
 builder.Services.AddDbContext<NotificationDbContext>(options =>
     options.UseNpgsql(connectionString));
 
+builder.Services.AddHttpClient();
+builder.Services.AddHostedService<NCBA.API.Services.PostingService>();
+
 // Configure the app framework to accept and route standard XML/SOAP payloads
 builder.Services.AddControllers()
                 .AddXmlSerializerFormatters(); // Crucial for handling NCBA XML structures

@@ -41,15 +41,17 @@ namespace NCBA.API.Migrations
                     b.Property<int>("BcRetryCount")
                         .HasColumnType("integer");
 
-                    b.Property<string>("BcSyncStatus")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("CustomerName")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("ErpDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ErpRef")
                         .HasColumnType("text");
 
                     b.Property<string>("FtCrNarration")
@@ -71,6 +73,9 @@ namespace NCBA.API.Migrations
                     b.Property<string>("PhoneNr")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<Guid>("PostingRequestId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Status")
                         .IsRequired()
