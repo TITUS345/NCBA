@@ -60,12 +60,12 @@ D:\NCBA\NCBA.API\
 Create a file named `.env` in the root folder (`D:\NCBA\NCBA.API\.env`) and configure your connection strings:
 
 ```env
-NCBA_EXPECTED_USER=Abc123!@#
-NCBA_EXPECTED_PASSWORD=Abc123!@#
-NCBA_SECRET_KEY=z#YUNq5b
+NCBA_EXPECTED_USER=Your User
+NCBA_EXPECTED_PASSWORD=Your Password
+NCBA_SECRET_KEY=your NNCBA provided key
 
 # Formatted connection string for Neon Serverless PostgreSQL DB
-CONNECTION_STRING="Host=your-neon-pooler-url.neon.tech;Database=neondb;Username=neondb_owner;Password=your_password;Port=5432;SSL Mode=Require;Trust Server Certificate=true"
+CONNECTION_STRING="your db connection string"
 ```
 
 ### 3. Restore Packages and Update Database Schema
@@ -85,7 +85,7 @@ dotnet ef database update
 ```bash
 dotnet run
 ```
-The application will spin up and start listening for webhooks on your local port: `http://localhost:5038`
+The application will spin up and start listening for webhooks on your local port: `http://localhost:yourport`
 
 ---
 
@@ -94,7 +94,7 @@ The application will spin up and start listening for webhooks on your local port
 To demonstrate the gateway to project stakeholders without affecting production data pipelines, use the built-in presentation routing layout:
 
 ### Step A: Generate the Test Payload
-1. Open your browser to the Swagger UI page: `http://localhost:5038/swagger/index.html`
+1. Open your browser to the Swagger UI page: `http://localhost:yourport/swagger/index.html`
 2. Navigate to **`POST /api/v1/gateway/test-listener`**.
 3. Input any text values suggested by the client (e.g., set `<transAmount>` to `15000.00` or change the `<transID>` reference string).
 4. Hit **Execute**. The system will intercept the values, run the cryptographic hash formula, and output a complete XML request body layout straight into your running VS Code terminal window panel.
